@@ -10,34 +10,34 @@ public class Main {
 		
 		Scanner sc = new Scanner(System.in);
 		
-		System.out.println(" Digite um número ");
-		int n1 = sc.nextInt();
+		System.out.println("Primeiro número: ");
+		double a = sc.nextDouble();
 		
-		System.out.println(" Digite um segundo número");
-		int n2 = sc.nextInt();
-		sc.nextLine();
+		System.out.println("Operação (+, -, *, / ):");
+		char op = sc.next().charAt(0);
 		
-		Calculadora calc = new Calculadora(n1, n2);
+		System.out.println("Segundo número: ");
+		double b = sc.nextDouble();
 		
-		System.out.println("Digite a operação que deseja realizar: ");
-		String operador = sc.nextLine();
+		double resultado;
+			switch (op) {
+				case '+': resultado = a + b; break; 
+				case '-': resultado = a - b; break;
+				case '*': resultado = a * b; break;
+				case '/':
+					if(b == 0) {
+						System.out.println("Erro: divisão por zero");
+						return;
+					}
+					resultado = a / b;
+					break;
+				default:
+					System.out.println("Operação inválida ");
+					return;
+			}
 		
-		operador.toLowerCase();
-		
-		if(operador.equals("soma")) {
-			System.out.println(calc.soma());
-		}
-		if(operador.equals("subtrair")) {
-			System.out.println(calc.subtrair());
-		}
-		if(operador.equals("multiplicar")) {
-			System.out.println(calc.multiplicar());
-		}
-		if(operador.equals("dividir")) {
-			System.out.println(calc.divide());
-		}
-		
-		
+		System.out.println("Resultado: " + resultado);
+		sc.close();
 
 	}
 
